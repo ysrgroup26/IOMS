@@ -132,7 +132,7 @@
             'role' => 'Pihak Kedua',
             'name' => $record->second_party_name,
             'position' => $record->second_party_position ?: $record->second_party_organization,
-            'date' => $record->accepted_at?->format('d M Y'),
+            'date' => $record->accepted_at?->timezone(config('ioms.display_timezone'))->format('d M Y'),
         ],
         ['role' => 'Mengetahui', 'name' => null],
         ['role' => 'Menyetujui', 'name' => null],

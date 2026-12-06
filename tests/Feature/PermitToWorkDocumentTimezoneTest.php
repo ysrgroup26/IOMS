@@ -96,6 +96,55 @@ class PermitToWorkDocumentTimezoneTest extends TestCase
      * the device's timezone instead, which is the failure mode that hid
      * this for a year.
      */
+    /**
+     * v2.146.1 -- THE REST OF THE DOCUMENT'S CLOCKS. Validity was fixed in
+     * v2.37.0, but the closure time, the gas-test time and the "Generated"
+     * footer still printed raw UTC: on a WIB permit closed at 16:00, the
+     * PDF said 09:00, seven hours apart from the validity printed above it.
+     * Found by rendering a sample permit during the 6 Dec audit.
+     */
+    public function test_closure_and_generated_times_also_render_in_the_display_timezone(): void
+    {
+        config(['ioms.display_timezone' => 'Asia/Makassar']); // UTC+8
+        Carbon::setTestNow(Carbon::parse('2026-09-03 10:15:00', 'UTC'));
+
+        $tenant = Tenant::create(['name' => 'T', 'slug' => 't2']);
+        $company = Company::withoutGlobalScopes()->create(['name' => 'C', 'tenant_id' => $tenant->id]);
+        $user = User::create([
+            'name' => 'Requester', 'email' => 'r2@example.test', 'password' => bcrypt('x'),
+            'role' => 'super_admin', 'tenant_id' => $tenant->id, 'is_active' => true,
+        ]);
+
+        $permit = PermitToWork::create([
+            'ptw_number' => 'PTW-TZ-2',
+            'company_id' => $company->id,
+            'permit_type' => 'hot_work',
+            'work_description' => 'Timezone regression fixture.',
+            'start_datetime' => Carbon::parse('2026-09-03 01:00:00', 'UTC'),
+            'end_datetime' => Carbon::parse('2026-09-03 09:00:00', 'UTC'),
+            'requested_by' => $user->id,
+            'closed_at' => Carbon::parse('2026-09-03 08:30:00', 'UTC'),
+            'closed_by' => $user->id,
+            'status' => 'closed',
+        ]);
+        $permit->load('company', 'project', 'requester', 'gasTests', 'pic', 'personnel', 'closer');
+
+        $html = view('pdf.permit-to-work', [
+            'permit' => $permit,
+            'company' => $company,
+            'documentTemplate' => null,
+            'branding' => ['company_name' => 'C', 'logo_url' => null, 'address' => null],
+            'rejectionReason' => null,
+        ])->render();
+
+        $this->assertStringContainsString('03 Sep 2026 16:30', $html, 'Closure time must render in the display timezone.');
+        $this->assertStringNotContainsString('03 Sep 2026 08:30', $html, 'The raw UTC closure time must not appear.');
+        $this->assertStringContainsString('03 Sep 2026 18:15', $html, 'Generated/printed time must render in the display timezone.');
+        $this->assertStringNotContainsString('03 Sep 2026 10:15', $html, 'The raw UTC generation time must not appear.');
+
+        Carbon::setTestNow();
+    }
+
     public function test_the_display_timezone_is_actually_shared_to_the_frontend(): void
     {
         config(['ioms.display_timezone' => 'Asia/Makassar']);

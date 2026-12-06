@@ -16,7 +16,7 @@
             @if (! empty($controlNote)) · {{ $controlNote }} @endif
         </td>
         <td class="right">
-            Generated {{ now()->format('d M Y H:i') }} · IOMS
+            Generated {{ now()->timezone(config('ioms.display_timezone'))->format('d M Y H:i') }} · IOMS
         </td>
     </tr>
 </table>

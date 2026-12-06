@@ -130,7 +130,7 @@
     @include('pdf.partials.signatures', ['signatures' => [
         ['role' => 'Dibuat Oleh', 'name' => $purchaseOrder->requester?->name, 'date' => $purchaseOrder->po_date?->format('d M Y')],
         ['role' => 'Disetujui Oleh', 'name' => $purchaseOrder->approver?->name],
-        ['role' => 'Diterbitkan Oleh', 'name' => $purchaseOrder->issuer?->name, 'date' => $purchaseOrder->issued_at?->format('d M Y')],
+        ['role' => 'Diterbitkan Oleh', 'name' => $purchaseOrder->issuer?->name, 'date' => $purchaseOrder->issued_at?->timezone(config('ioms.display_timezone'))->format('d M Y')],
         ['role' => 'Vendor', 'name' => null, 'position' => $purchaseOrder->vendor?->name],
     ]])
 </div>

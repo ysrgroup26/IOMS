@@ -74,9 +74,9 @@
         </tr>
         <tr>
             <td class="k">Reviewed By</td>
-            <td class="v">{{ $investigation->reviewer->name ?? '-' }}@if ($investigation->reviewed_at) ({{ $investigation->reviewed_at->format('d M Y') }})@endif</td>
+            <td class="v">{{ $investigation->reviewer->name ?? '-' }}@if ($investigation->reviewed_at) ({{ $investigation->reviewed_at->timezone(config('ioms.display_timezone'))->format('d M Y') }})@endif</td>
             <td class="k">Closed By</td>
-            <td class="v">{{ $investigation->closer->name ?? '-' }}@if ($investigation->closed_at) ({{ $investigation->closed_at->format('d M Y') }})@endif</td>
+            <td class="v">{{ $investigation->closer->name ?? '-' }}@if ($investigation->closed_at) ({{ $investigation->closed_at->timezone(config('ioms.display_timezone'))->format('d M Y') }})@endif</td>
         </tr>
     </table>
 

@@ -513,7 +513,7 @@ function StageInspector({ stage, index, stages, isPtw, positions, users, describ
                             </SelectContent>
                         </Select>
                     </div>
-                    <p className="col-span-2 text-[11px] text-graphite-500">Eskalasi hanya menambah penyetuju untuk permintaan yang terlambat itu saja.</p>
+                    <p className="col-span-2 text-[11px] text-graphite-500">Eskalasi hanya menambah approver untuk permintaan yang terlambat itu.</p>
                 </div>
             )}
 

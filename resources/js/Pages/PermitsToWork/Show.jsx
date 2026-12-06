@@ -83,9 +83,9 @@ function PpePanel({ ppe, hazards, status }) {
 
                     <p className="mt-1.5 text-[11px] text-graphite-500 dark:text-slate-400">
                         {!isAuthorised
-                            ? 'Konfirmasi ketersediaan APD dicatat oleh HSE saat permit disetujui.'
+                            ? 'HSE mencentang APD yang tersedia saat menyetujui permit.'
                             : unconfirmed.length === 0
-                                ? 'Seluruh APD yang diwajibkan telah dikonfirmasi tersedia saat persetujuan.'
+                                ? 'Semua APD wajib sudah dicek tersedia saat persetujuan.'
                                 : `${unconfirmed.length} APD belum dikonfirmasi: ${unconfirmed.map((t) => t.name).join(', ')}.`}
                     </p>
                 </div>
@@ -474,7 +474,7 @@ export default function PermitToWorkShow({ permit: p, activities, changeHistory 
                 <Card className="lg:col-span-3">
                     <CardHeader>
                         <CardTitle>Change History</CardTitle>
-                        <CardDescription>Setiap perubahan isi dan status, dengan nilai sebelum dan sesudahnya. Catatan ini tidak dapat diubah atau dihapus.</CardDescription>
+                        <CardDescription>Semua perubahan isi dan status, lengkap dengan nilai sebelum dan sesudahnya. Catatan ini tidak bisa diubah atau dihapus.</CardDescription>
                     </CardHeader>
                     <CardContent><RecordHistory entries={changeHistory} /></CardContent>
                 </Card>

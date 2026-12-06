@@ -367,17 +367,17 @@ class PtwWorkflowService
     {
         $flow = $this->flowFor($permit);
         if (! $flow) {
-            return 'Belum ada Approval Flow PTW yang aktif untuk unit operasi ini. Hubungi administrator IOMS perusahaan Anda.';
+            return 'Belum ada Approval Flow PTW yang aktif untuk unit operasi ini. Minta admin IOMS di perusahaan Anda untuk mengaturnya.';
         }
 
         $version = ApprovalFlowVersion::currentFor($flow);
         $errors = app(ApprovalFlowValidator::class)->errors(ApprovalFlowValidator::PTW_MODULE, $version->steps ?? [], $flow->tenant_id);
         if ($errors !== []) {
-            return 'Approval Flow PTW perusahaan belum valid: '.$errors[0];
+            return 'Approval Flow PTW perusahaan belum lengkap: '.$errors[0];
         }
 
         if (app(ApprovalEngine::class)->eligibleFinalVerifiers($permit, $version, $requester->id)->isEmpty()) {
-            return 'Tidak ada Final Verifier yang memenuhi syarat untuk PTW yang Anda ajukan: Final Verifier tidak boleh pemohon sendiri atau orang yang menyetujui tahap sebelumnya. Hubungi administrator IOMS perusahaan Anda.';
+            return 'Belum ada Final Verifier yang bisa dipilih untuk PTW Anda: Final Verifier tidak boleh pemohon sendiri atau orang yang sudah menyetujui di tahap sebelumnya. Minta admin IOMS di perusahaan Anda menambahkannya.';
         }
 
         return null;

@@ -174,7 +174,7 @@ class ApprovalFlowValidator
         if ($eligible->isEmpty()) {
             $names = $verifiers->pluck('name')->implode(', ');
 
-            return ["Tidak ada Final Verifier yang memenuhi syarat: {$names} juga pasti menyetujui tahap sebelumnya, padahal orang yang sudah menyetujui tidak boleh menjadi Final Verifier PTW yang sama. Tambahkan penyetuju lain pada tahap sebelumnya atau Final Verifier lain."];
+            return ["Belum ada Final Verifier yang bisa dipilih: {$names} sudah ikut menyetujui di tahap sebelumnya, dan orang yang sudah menyetujui tidak boleh jadi Final Verifier untuk PTW yang sama. Tambahkan approver lain di tahap sebelumnya, atau pilih Final Verifier lain."];
         }
 
         if ($eligible->count() === 1) {

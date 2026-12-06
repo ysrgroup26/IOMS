@@ -16,6 +16,16 @@ Current version: **2.140.0 Beta**. Check `config/ioms.php` (`version`, `stage`, 
 authoritative current number — this document doesn't restate it elsewhere to avoid it going stale
 in two places.
 
+## Language rule (owner decision, 6 Dec 2026)
+
+IOMS is **bilingual on purpose** and stays that way -- do not "fix" it into one language. Field and document
+terms keep the English the yard already uses (Permit To Work, Approval Flow, Final Verification, PTW Access,
+HSE, Hot Work, Submitted/Active/Closed); a full translation reads strange to the people who use it, and a full
+English UI reads like machine translation to the owner. What gets corrected is **stiff, machine-sounding
+Indonesian** in explanations, errors and confirmations: write as people talk (sudah, bisa, punya, minta admin
+IOMS) instead of formal/robotic phrasing (telah, dapat, memiliki, hubungi administrator, memenuhi syarat,
+penyetuju). ADR 035's full language switch remains not started.
+
 ## Stack
 
 Laravel 12 (PHP) + Inertia.js + React 18 + Tailwind CSS + MySQL + Sanctum. `barryvdh/laravel-dompdf`

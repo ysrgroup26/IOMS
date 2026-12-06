@@ -202,7 +202,7 @@ class PermitToWorkController extends Controller
 
         if (! $quota->canCreate($request->user()->tenant)) {
             return redirect()->route('permits-to-work.quota')
-                ->with('flash', ['error' => 'Kuota PTW sudah habis. Tambah kuota atau naikkan paket supaya bisa membuat PTW baru.']);
+                ->with('flash', ['error' => 'Kuota PTW telah habis. Silakan tambah kuota atau tingkatkan paket untuk membuat PTW baru.']);
         }
 
         $tenantCompanyIds = Company::query()->pluck('id');
@@ -318,7 +318,7 @@ class PermitToWorkController extends Controller
 
         if (! $quota->canCreate($tenant)) {
             return back()->withInput()
-                ->with('flash', ['error' => 'Kuota PTW sudah habis. Tambah kuota atau naikkan paket supaya bisa membuat PTW baru.']);
+                ->with('flash', ['error' => 'Kuota PTW telah habis. Silakan tambah kuota atau tingkatkan paket untuk membuat PTW baru.']);
         }
 
         $permit = DB::transaction(function () use ($validated, $request, $quota, $tenant) {
@@ -526,10 +526,10 @@ class PermitToWorkController extends Controller
         // time (PtwActivationService); a manual activation would let it start
         // early, which the owner's rule forbids.
         if ($onFlow && $target === PermitToWork::STATUS_ACTIVE) {
-            return back()->with('flash', ['error' => 'Setelah Final Verification, PTW ini aktif sendiri pada jam mulainya. Tidak perlu diaktifkan manual.']);
+            return back()->with('flash', ['error' => 'Setelah Final Verification, PTW ini akan aktif secara otomatis pada jam mulai yang dijadwalkan. Aktivasi manual tidak diperlukan.']);
         }
         if ($onFlow && in_array($target, [PermitToWork::STATUS_VERIFIED, PermitToWork::STATUS_APPROVED, PermitToWork::STATUS_REJECTED], true)) {
-            return back()->with('flash', ['error' => 'PTW ini mengikuti Approval Flow perusahaan. Setujui atau tolak lewat tahap persetujuan di halaman PTW.']);
+            return back()->with('flash', ['error' => 'PTW ini mengikuti Approval Flow perusahaan. Persetujuan atau penolakan dilakukan melalui tahap persetujuan di halaman PTW.']);
         }
         if ($onFlow && $target === PermitToWork::STATUS_SUBMITTED && ($problem = $workflow->submissionProblem($permitToWork, $user))) {
             return back()->with('flash', ['error' => $problem]);
@@ -781,10 +781,10 @@ class PermitToWorkController extends Controller
     private function transitionFlash(string $target): string
     {
         return match ($target) {
-            PermitToWork::STATUS_VERIFIED => 'Izin kerja sudah diverifikasi dan diteruskan ke persetujuan akhir.',
-            PermitToWork::STATUS_APPROVED => 'Izin kerja sudah disetujui dan siap diaktifkan.',
+            PermitToWork::STATUS_VERIFIED => 'Izin kerja telah diverifikasi dan diteruskan untuk persetujuan akhir.',
+            PermitToWork::STATUS_APPROVED => 'Izin kerja telah disetujui dan siap diaktifkan.',
             PermitToWork::STATUS_ACTIVE => 'Izin kerja aktif. Pekerjaan boleh dimulai.',
-            PermitToWork::STATUS_REJECTED => 'Izin kerja dikembalikan ke pemohon, lengkap dengan alasannya.',
+            PermitToWork::STATUS_REJECTED => 'Izin kerja dikembalikan kepada pemohon beserta alasannya.',
             PermitToWork::STATUS_CLOSED => 'Izin kerja ditutup.',
             PermitToWork::STATUS_CANCELLED => 'Izin kerja dibatalkan.',
             default => 'Status izin kerja diperbarui.',

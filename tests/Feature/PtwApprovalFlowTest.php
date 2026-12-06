@@ -275,7 +275,7 @@ class PtwApprovalFlowTest extends TestCase
         ]]);
 
         $response->assertSessionHasErrors('steps');
-        $this->assertStringContainsString('Belum ada Final Verifier yang bisa dipilih', session('errors')->first('steps'));
+        $this->assertStringContainsString('Belum ada Final Verifier yang dapat dipilih', session('errors')->first('steps'));
         $this->assertSame(0, $flow->steps()->count(), 'Nothing is saved.');
     }
 

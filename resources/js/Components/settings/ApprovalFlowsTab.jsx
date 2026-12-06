@@ -82,10 +82,10 @@ export default function ApprovalFlowsTab({ approvalFlows, positions = [], users 
                     <CardHeader>
                         <CardTitle>{activeFlow.name}</CardTitle>
                         <CardDescription>
-                            Tahap berjalan berurutan dari kiri ke kanan. Approver bisa berupa role, posisi di struktur
-                            perusahaan, atau orang tertentu. Kalau satu tahap punya beberapa approver, Anda bisa memilih cukup
-                            salah satu atau harus semuanya. Setiap kali disimpan, alur menjadi versi baru; permintaan yang
-                            sudah berjalan tetap memakai versi lamanya.
+                            Tahapan berjalan berurutan dari kiri ke kanan. Approver dapat berupa role, posisi dalam struktur
+                            perusahaan, atau orang tertentu. Jika satu tahap memiliki beberapa approver, Anda dapat menentukan
+                            apakah cukup salah satu atau seluruhnya harus menyetujui. Setiap penyimpanan menghasilkan versi baru;
+                            permintaan yang sedang berjalan tetap menggunakan versi saat permintaan tersebut dimulai.
                         </CardDescription>
                     </CardHeader>
                     <CardContent>

@@ -102,7 +102,7 @@ export default function MyPermitsToWork({ permits, filters, counts, canCreate = 
                     title="Belum ada PTW."
                     description={canCreate
                         ? 'Buat izin kerja untuk aktivitas berisiko tinggi berikutnya.'
-                        : 'Akun Anda belum punya PTW Access, jadi belum bisa membuat Permit To Work. Minta admin IOMS di perusahaan Anda untuk membukanya.'}
+                        : 'Akun Anda belum memiliki PTW Access, sehingga belum dapat membuat Permit To Work. Silakan hubungi admin IOMS di perusahaan Anda untuk mengaktifkannya.'}
                     action={canCreate ? <Button asChild size="sm"><Link href={route('permits-to-work.create')}><Plus className="h-4 w-4" /> New PTW</Link></Button> : undefined}
                 />
             ) : (

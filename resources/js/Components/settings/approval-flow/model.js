@@ -74,7 +74,7 @@ export function clientProblems(moduleKey, stages) {
     if (moduleKey === PTW_MODULE) {
         const finals = stages.filter((s) => s.kind === KIND_FINAL);
         if (finals.length !== 1 || stages.at(-1)?.kind !== KIND_FINAL) {
-            problems.push('Alur PTW harus ditutup dengan satu tahap Final Verification.');
+            problems.push('Alur PTW harus diakhiri dengan satu tahap Final Verification.');
         }
         if (stages.filter((s) => s.kind !== KIND_FINAL).length < 1) {
             problems.push('Alur PTW memerlukan minimal satu tahap Approval sebelum Final Verification.');
@@ -84,7 +84,7 @@ export function clientProblems(moduleKey, stages) {
     }
     stages.forEach((stage, index) => {
         if (stage.approvers.length === 0) {
-            problems.push(`${stageTitle(stage, index, stages)} belum punya approver.`);
+            problems.push(`${stageTitle(stage, index, stages)} belum memiliki approver.`);
         }
     });
     return problems;

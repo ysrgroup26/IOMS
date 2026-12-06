@@ -21,10 +21,17 @@ in two places.
 IOMS is **bilingual on purpose** and stays that way -- do not "fix" it into one language. Field and document
 terms keep the English the yard already uses (Permit To Work, Approval Flow, Final Verification, PTW Access,
 HSE, Hot Work, Submitted/Active/Closed); a full translation reads strange to the people who use it, and a full
-English UI reads like machine translation to the owner. What gets corrected is **stiff, machine-sounding
-Indonesian** in explanations, errors and confirmations: write as people talk (sudah, bisa, punya, minta admin
-IOMS) instead of formal/robotic phrasing (telah, dapat, memiliki, hubungi administrator, memenuhi syarat,
-penyetuju). ADR 035's full language switch remains not started.
+English UI reads like machine translation to the owner.
+
+**Tone: formal, polite and friendly -- the way established corporate apps and websites write.** IOMS is sold to
+industrial companies, so it is NOT casual (no "punya", "bisa", "jadi", "minta", "kalau"); it is also not stiff or
+machine-sounding. Write like standard product microcopy: address the reader as "Anda", use "Silakan ..." for
+instructions, "telah/dapat/memiliki/sehingga/beserta" are fine. Structure: state what happened or what is
+needed first, then the reason, then the action (e.g. "Akun Anda belum memiliki PTW Access, sehingga belum dapat
+membuat Permit To Work. Silakan hubungi admin IOMS di perusahaan Anda untuk mengaktifkannya."). Avoid
+convoluted or translated-sounding phrasing: long multi-clause sentences, "merupakan", "dalam rangka", "hal ini",
+"adapun", "memenuhi syarat" where "dapat dipilih" says it, "penyetuju" (use approver). ADR 035's full language
+switch remains not started.
 
 ## Stack
 

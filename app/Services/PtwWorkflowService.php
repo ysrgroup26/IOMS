@@ -367,7 +367,7 @@ class PtwWorkflowService
     {
         $flow = $this->flowFor($permit);
         if (! $flow) {
-            return 'Belum ada Approval Flow PTW yang aktif untuk unit operasi ini. Minta admin IOMS di perusahaan Anda untuk mengaturnya.';
+            return 'Belum ada Approval Flow PTW yang aktif untuk unit operasi ini. Silakan hubungi admin IOMS di perusahaan Anda untuk mengaturnya.';
         }
 
         $version = ApprovalFlowVersion::currentFor($flow);
@@ -377,7 +377,7 @@ class PtwWorkflowService
         }
 
         if (app(ApprovalEngine::class)->eligibleFinalVerifiers($permit, $version, $requester->id)->isEmpty()) {
-            return 'Belum ada Final Verifier yang bisa dipilih untuk PTW Anda: Final Verifier tidak boleh pemohon sendiri atau orang yang sudah menyetujui di tahap sebelumnya. Minta admin IOMS di perusahaan Anda menambahkannya.';
+            return 'Belum ada Final Verifier yang dapat dipilih untuk PTW Anda. Final Verifier tidak boleh pemohon atau pihak yang telah menyetujui pada tahap sebelumnya. Silakan hubungi admin IOMS di perusahaan Anda.';
         }
 
         return null;

@@ -171,8 +171,8 @@ export default function FieldHome({
                     <p className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-graphite-500">
                         <ShieldAlert className="mt-px h-3.5 w-3.5 shrink-0 text-graphite-400" />
                         <span>
-                            Akun Anda belum punya <strong className="text-navy-800">PTW Access</strong>, jadi belum bisa
-                            membuat Permit To Work. Minta admin IOMS di perusahaan Anda untuk membukanya.
+                            Akun Anda belum memiliki <strong className="text-navy-800">PTW Access</strong>, sehingga belum dapat
+                            membuat Permit To Work. Silakan hubungi admin IOMS di perusahaan Anda untuk mengaktifkannya.
                         </span>
                     </p>
                 )}

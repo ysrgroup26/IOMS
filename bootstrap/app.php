@@ -15,6 +15,7 @@ use App\Http\Middleware\RestrictDepartmentAccess;
 use App\Http\Middleware\RestrictMyWorkUser;
 use App\Http\Middleware\RestrictPlatformAdminFromTenantRoutes;
 use App\Http\Middleware\SetRobotsHeader;
+use App\Http\Middleware\SetSecurityHeaders;
 use App\Support\ErrorMessagePresenter;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -77,6 +78,8 @@ return Application::configure(basePath: dirname(__DIR__))
         // response including downloads and errors; it only adds a header.
         // See App\Http\Middleware\SetRobotsHeader and config/seo.php.
         $middleware->append(SetRobotsHeader::class);
+        // v2.146.4 -- browser security headers (HSTS, narrow CSP). Adds headers only.
+        $middleware->append(SetSecurityHeaders::class);
 
         // v2.62.0 -- RESOLVETENANT MUST PRECEDE ROUTE MODEL BINDING.
         //

@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Services\SearchIdentity;
+use Database\Seeders\PackageSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -24,7 +25,7 @@ class PublicSearchIdentityTest extends TestCase
     {
         parent::setUp();
 
-        $this->seed(\Database\Seeders\PackageSeeder::class);
+        $this->seed(PackageSeeder::class);
         config(['ioms.public_url' => self::ORIGIN]);
     }
 
@@ -65,7 +66,7 @@ class PublicSearchIdentityTest extends TestCase
     }
 
     /* ------------------------------------------------------------------ */
-    /* robots.txt                                                          */
+    /* robots.txt */
     /* ------------------------------------------------------------------ */
 
     public function test_production_robots_allows_public_pages_and_names_the_canonical_sitemap(): void
@@ -88,7 +89,8 @@ class PublicSearchIdentityTest extends TestCase
         // their noindex. A disallowed URL can still be indexed from links.
         $this->assertStringNotContainsString('Disallow: /login', $body);
         $this->assertStringNotContainsString("Disallow: /register\n", $body);
-        $this->assertStringNotContainsString("Disallow: /\n", $body);
+        // v2.146.4: only the refused AI crawlers get "Disallow: /"; the general group never does.
+        $this->assertStringNotContainsString("Disallow: /\n", substr($body, strpos($body, "User-agent: *\n")));
     }
 
     public function test_a_non_production_copy_disallows_everything(): void
@@ -97,7 +99,7 @@ class PublicSearchIdentityTest extends TestCase
     }
 
     /* ------------------------------------------------------------------ */
-    /* sitemap.xml                                                         */
+    /* sitemap.xml */
     /* ------------------------------------------------------------------ */
 
     public function test_the_sitemap_lists_exactly_the_public_pages_at_their_canonical_urls(): void
@@ -130,7 +132,7 @@ class PublicSearchIdentityTest extends TestCase
     }
 
     /* ------------------------------------------------------------------ */
-    /* The public pages                                                    */
+    /* The public pages */
     /* ------------------------------------------------------------------ */
 
     public function test_every_public_page_is_indexable_with_its_own_title_description_and_canonical(): void
@@ -199,7 +201,7 @@ class PublicSearchIdentityTest extends TestCase
     }
 
     /* ------------------------------------------------------------------ */
-    /* Structured data                                                     */
+    /* Structured data */
     /* ------------------------------------------------------------------ */
 
     public function test_the_home_page_describes_the_organization_the_website_and_the_software(): void
@@ -249,7 +251,7 @@ class PublicSearchIdentityTest extends TestCase
     }
 
     /* ------------------------------------------------------------------ */
-    /* What must NOT be indexed                                            */
+    /* What must NOT be indexed */
     /* ------------------------------------------------------------------ */
 
     public function test_sign_in_and_registration_are_noindex_and_carry_no_public_metadata(): void

@@ -52,6 +52,14 @@ class SiteIdentityController extends Controller
      * to sign-in anyway, so there is nothing to read, and saying so saves
      * the crawl. The real protection is the noindex default, not this list.
      */
+    /** Crawlers that collect content for AI training or mirror whole sites. */
+    private const REFUSED_CRAWLERS = [
+        'GPTBot', 'ChatGPT-User', 'OAI-SearchBot', 'CCBot', 'ClaudeBot', 'Claude-Web', 'anthropic-ai', 'Google-Extended',
+        'Applebot-Extended', 'PerplexityBot', 'Bytespider', 'Amazonbot', 'meta-externalagent', 'FacebookBot', 'cohere-ai',
+        'Diffbot', 'Omgilibot', 'ImagesiftBot', 'Timpibot', 'YouBot', 'DataForSeoBot', 'AhrefsBot', 'SemrushBot', 'MJ12bot',
+        'HTTrack', 'Scrapy', 'Wget',
+    ];
+
     public function robots(): Response
     {
         // A staging or development copy must never be crawled at all.
@@ -64,7 +72,15 @@ class SiteIdentityController extends Controller
             ]));
         }
 
+        // v2.146.4 (Founder 7 Des 2026): AI-training crawlers and site copiers are refused outright.
+        $lines = [];
+        foreach (self::REFUSED_CRAWLERS as $bot) {
+            $lines[] = 'User-agent: '.$bot;
+        }
+        array_push($lines, 'Disallow: /', '');
+
         $lines = [
+            ...$lines,
             'User-agent: *',
             'Allow: /',
             '',
